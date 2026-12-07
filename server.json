@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.PrySky-Labs/ai-multi-chat",
+  "title": "Multi Chat",
+  "description": "Unite Claude Code, Codex, Copilot, Gemini, Ollama & API keys for 1-step Cross-Review and handoff.",
+  "version": "1.1.8",
+  "websiteUrl": "https://prysky.com",
+  "repository": {
+    "url": "https://github.com/PrySky-Labs/ai-multi-chat",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/PrySky-Labs/ai-multi-chat/releases/download/v1.1.8/ai-multi-chat.mcpb",
+      "version": "1.1.8",
+      "fileSha256": "982be63d985c1b7f4363f999556c4585eeeffc8805c713bb3be6dd82ad6faf3a",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

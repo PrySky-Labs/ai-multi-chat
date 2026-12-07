@@ -1,0 +1,20 @@
+{
+  "name": "ai-multi-chat",
+  "version": "1.1.8",
+  "description": "Multi Chat — unite Claude Code, OpenAI Codex, GitHub Copilot, Gemini, Ollama & custom API keys (OpenRouter, DeepSeek, Groq) for read-only Cross-Review, limit handoff & parallel comparison.",
+  "author": {
+    "name": "PrySky Labs",
+    "url": "https://prysky.com"
+  },
+  "homepage": "https://prysky.com",
+  "repository": "https://github.com/PrySky-Labs/ai-multi-chat",
+  "license": "MIT",
+  "mcpServers": {
+    "ai-multi-chat": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/server.js"
+      ]
+    }
+  }
+}

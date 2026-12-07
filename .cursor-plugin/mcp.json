@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ai-multi-chat": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/mcp/server.js"
+      ]
+    }
+  }
+}

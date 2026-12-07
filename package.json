@@ -1,0 +1,38 @@
+{
+  "name": "ai-multi-chat",
+  "mcpName": "io.github.PrySky-Labs/ai-multi-chat",
+  "version": "1.1.8",
+  "description": "Multi Chat — unite Claude Code, OpenAI Codex, GitHub Copilot, Gemini, Ollama & custom API keys (OpenRouter, DeepSeek, Groq) for read-only Cross-Review, limit handoff & parallel comparison.",
+  "author": {
+    "name": "PrySky Labs",
+    "url": "https://prysky.com"
+  },
+  "homepage": "https://prysky.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrySky-Labs/ai-multi-chat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PrySky-Labs/ai-multi-chat/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "multi-chat": "./bin/multi-chat.js",
+    "ai-multi-chat": "./bin/multi-chat.js"
+  },
+  "keywords": [
+    "gemini-cli-extension",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "mcp",
+    "multi-chat",
+    "cross-review",
+    "codex",
+    "copilot",
+    "ollama"
+  ]
+}

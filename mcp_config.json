@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "multi-chat": {
+      "command": "agy-node",
+      "args": [
+        "mcp/server.js"
+      ]
+    }
+  }
+}
