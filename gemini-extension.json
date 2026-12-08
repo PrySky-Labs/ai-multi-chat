@@ -1,6 +1,6 @@
 {
   "name": "ai-multi-chat",
-  "version": "1.1.9",
+  "version": "1.1.11",
   "description": "Multi Chat — unite Claude Code, OpenAI Codex, GitHub Copilot, Gemini, Ollama & custom API keys for read-only Cross-Review, limit handoff & parallel comparison (by PrySky Labs).",
   "contextFileName": "rules/GEMINI.md",
   "mcpServers": {

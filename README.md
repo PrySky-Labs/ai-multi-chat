@@ -6,7 +6,7 @@
 [![By PrySky Labs](https://img.shields.io/badge/By-PrySky_Labs-a78bfa?style=flat-square&labelColor=141926)](https://prysky.com)
 ![License MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square&labelColor=141926)
 
-Bring **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Google Gemini CLI**, **Ollama**, and any OpenAI-compatible API key (**OpenRouter**, **DeepSeek**, **Groq**) together inside **Google Antigravity 2.0**, **Claude Code**, **Cursor**, and **Gemini CLI**. Built as a **zero-dependency MCP Server + Agent Skill + CLI** that delegates directly to your existing local CLIs and keys with `$0` token markup and zero risk to your accounts.
+Bring **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Google Gemini CLI**, **Ollama**, and any OpenAI-compatible API key (**xAI Grok**, **OpenRouter**, **DeepSeek**, **Groq**) together inside **Google Antigravity 2.0**, **Claude Code**, **Cursor / Grok Build**, **VS Code (Copilot / Kiro for VS Code)**, and **Gemini CLI**. Built as a **zero-dependency MCP Server + Agent Skill + CLI** that delegates directly to your existing local CLIs and keys with `$0` token markup and zero risk to your accounts.
 
 ![Multi Chat Demo](https://raw.githubusercontent.com/PrySky-Labs/ai-multi-chat/main/assets/multi-chat-core-demo.gif)
 
@@ -77,7 +77,7 @@ node bin/multi-chat.js ask copilot "Suggest 3 edge-case tests for session expiry
 | **Wanting a second opinion before shipping:** One model writes confident code, and you want an independent rival check. | **1-step `multi_chat_cross_review`:** a competing model audits your plan or diff in strict read-only mode (`0` files modified). |
 | **Mid-task 5-hour usage lockout:** Your primary coding agent hits its session window ceiling right in the middle of a feature. | **Instant Handoff:** pass a compact context summary to your freshest installed backup agent without copy-pasting long transcripts. |
 | **Comparing approaches on tricky bugs:** Different models excel at architecture, concurrency, or UI edge cases. | **`multi_chat_ask_parallel`:** query 2–3 chosen agents simultaneously in read-only mode and compare their verdicts side by side. |
-| **Connecting third-party or local models:** You want `OpenRouter`, `DeepSeek`, `Groq`, or offline `Ollama` alongside frontier CLIs. | **Built-in HTTP & local support** via `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`, or `127.0.0.1:11434`. |
+| **Connecting third-party or local models:** You want `xAI Grok`, `OpenRouter`, `DeepSeek`, `Groq`, or offline `Ollama` alongside frontier CLIs. | **Built-in HTTP & local support** via `XAI_API_KEY` / `GROK_API_KEY`, `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`, or `127.0.0.1:11434`. |
 
 ---
 

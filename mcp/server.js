@@ -11,13 +11,13 @@ const core = require('../lib/multi-chat-core');
 
 const SERVER_INFO = {
   name: 'ai-multi-chat',
-  version: '1.1.9'
+  version: '1.1.11'
 };
 
 const TOOLS = [
   {
     name: 'multi_chat_list_agents',
-    description: 'Detect all local AI coding agents and endpoints available on this machine (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, local Ollama, and custom OpenRouter/DeepSeek/Groq API keys) with zero credential access.',
+    description: 'Detect all local AI coding agents, host IDE environment (incl. Grok Build, Cursor, Antigravity, Kiro for VS Code), and endpoints available on this machine (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, local Ollama, and custom xAI Grok/OpenRouter/DeepSeek/Groq API keys) with zero credential access.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -119,7 +119,16 @@ const TOOLS = [
 async function callTool(name, args) {
   if (name === 'multi_chat_list_agents') {
     const list = await core.listAvailableAgents();
+    const envInfo = typeof core.detectHostEnvironment === 'function' ? core.detectHostEnvironment() : null;
     const lines = ['Multi Chat — Local AI Guest Roster:', ''];
+    if (envInfo) {
+      const companions = [];
+      if (envInfo.grokBuildDetected) companions.push('Grok Build');
+      if (envInfo.cursorDetected) companions.push('Cursor');
+      if (envInfo.kiroDetected) companions.push('Kiro / Kiro for VS Code');
+      lines.push(`Host Context: ${envInfo.hostLabel}${companions.length ? ` (detected local ecosystems: ${companions.join(', ')})` : ''}`);
+      lines.push('');
+    }
     for (const a of list) {
       const st = a.detected ? 'READY / DETECTED' : 'Not detected';
       const extra = a.models && a.models.length ? ` (models: ${a.models.join(', ')})` : '';
