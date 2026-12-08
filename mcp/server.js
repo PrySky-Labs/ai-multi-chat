@@ -11,7 +11,7 @@ const core = require('../lib/multi-chat-core');
 
 const SERVER_INFO = {
   name: 'ai-multi-chat',
-  version: '1.1.8'
+  version: '1.1.9'
 };
 
 const TOOLS = [

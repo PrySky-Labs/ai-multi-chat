@@ -1,7 +1,7 @@
 {
   "name": "ai-multi-chat",
   "displayName": "Multi Chat",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "description": "Unite Claude Code, OpenAI Codex, GitHub Copilot, Gemini, Ollama & custom API keys (OpenRouter, DeepSeek, Groq) in one shared workflow: 1-click Cross-Review, rolling handoff & parallel comparison.",
   "logo": "assets/logo.svg",
   "author": {
