@@ -1,8 +1,8 @@
 {
   "name": "ai-multi-chat",
   "displayName": "Multi Chat",
-  "version": "1.1.12",
-  "description": "Unite Claude Code, OpenAI Codex, GitHub Copilot, Gemini, Ollama & custom API keys (OpenRouter, DeepSeek, Groq) in one shared workflow: 1-click Cross-Review, rolling handoff & parallel comparison.",
+  "version": "1.1.19",
+  "description": "Unite OpenCode CLI, Claude Code, OpenAI Codex, GitHub Copilot, Gemini, Ollama & custom API keys (OpenRouter, DeepSeek, Groq) in one shared workflow: 1-click Cross-Review, rolling handoff & parallel comparison.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "PrySky Labs",

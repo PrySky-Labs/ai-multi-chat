@@ -11,13 +11,13 @@ const core = require('../lib/multi-chat-core');
 
 const SERVER_INFO = {
   name: 'ai-multi-chat',
-  version: '1.1.12'
+  version: '1.1.19'
 };
 
 const TOOLS = [
   {
     name: 'multi_chat_list_agents',
-    description: 'Detect all local AI coding agents, host IDE environment (incl. Grok Build, Cursor, Antigravity, Kiro for VS Code), and endpoints available on this machine (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, local Ollama, and custom xAI Grok/OpenRouter/DeepSeek/Groq API keys) with zero credential access.',
+    description: 'Detect all local AI coding agents, host IDE environment (incl. Grok Build, Cursor, Antigravity, Kiro for VS Code), and endpoints available on this machine (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, OpenCode CLI, local Ollama, and custom xAI Grok/OpenRouter/DeepSeek/Groq API keys) with zero credential access.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -26,13 +26,13 @@ const TOOLS = [
   },
   {
     name: 'multi_chat_ask_agent',
-    description: 'Send a prompt (with optional shared room context summary) to a chosen rival AI agent (claude, codex, copilot, gemini, ollama, or custom) using the user\'s own installed CLI or API key.',
+    description: 'Send a prompt (with optional shared room context summary) to a chosen rival AI agent (claude, codex, copilot, gemini, opencode, ollama, or custom) using the user\'s own installed CLI or API key.',
     inputSchema: {
       type: 'object',
       properties: {
         agent: {
           type: 'string',
-          enum: ['claude', 'codex', 'copilot', 'gemini', 'ollama', 'custom'],
+          enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'ollama', 'custom'],
           description: 'Target guest agent ID.'
         },
         prompt: {
@@ -65,7 +65,7 @@ const TOOLS = [
       properties: {
         reviewer: {
           type: 'string',
-          enum: ['claude', 'codex', 'copilot', 'gemini', 'ollama', 'custom'],
+          enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'ollama', 'custom'],
           description: 'Rival AI agent to perform the read-only review.'
         },
         proposalOrDiff: {
@@ -95,7 +95,7 @@ const TOOLS = [
           type: 'array',
           items: {
             type: 'string',
-            enum: ['claude', 'codex', 'copilot', 'gemini', 'ollama', 'custom']
+            enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'ollama', 'custom']
           },
           minItems: 2,
           maxItems: 3,

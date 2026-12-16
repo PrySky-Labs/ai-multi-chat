@@ -1,6 +1,6 @@
 ---
 name: multi-chat
-description: Bridge and orchestrate locally installed rival AI coding agents (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, local Ollama, and OpenRouter/DeepSeek/Groq API keys) for read-only Cross-Review, second opinions, context handoffs, and parallel multi-agent comparisons. Use whenever the user asks to cross-review a plan or diff with another AI model, ask Codex/Claude/Copilot/Gemini/Ollama for a second opinion, or compare multiple agents side by side.
+description: Bridge and orchestrate locally installed rival AI coding agents (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, OpenCode CLI, local Ollama, and OpenRouter/DeepSeek/Groq API keys) for read-only Cross-Review, second opinions, context handoffs, and parallel multi-agent comparisons. Use whenever the user asks to cross-review a plan or diff with another AI model, ask Codex/Claude/Copilot/Gemini/Ollama for a second opinion, or compare multiple agents side by side.
 ---
 
 # Multi Chat Skill (by PrySky Labs)

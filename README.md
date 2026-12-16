@@ -6,7 +6,7 @@
 [![By PrySky Labs](https://img.shields.io/badge/By-PrySky_Labs-a78bfa?style=flat-square&labelColor=141926)](https://prysky.com)
 ![License MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square&labelColor=141926)
 
-Bring **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Google Gemini CLI**, **Ollama**, and any OpenAI-compatible API key (**xAI Grok**, **OpenRouter**, **DeepSeek**, **Groq**) together inside **Google Antigravity 2.0**, **Claude Code**, **Cursor / Grok Build**, **VS Code (Copilot / Kiro for VS Code)**, and **Gemini CLI**. Built as a **zero-dependency MCP Server + Agent Skill + CLI** that delegates directly to your existing local CLIs and keys with `$0` token markup and zero risk to your accounts.
+Bring **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Google Gemini CLI, OpenCode CLI**, **Ollama**, and any OpenAI-compatible API key (**xAI Grok**, **OpenRouter**, **DeepSeek**, **Groq**) together inside **Google Antigravity 2.0**, **Claude Code**, **Cursor / Grok Build**, **VS Code (Copilot / Kiro for VS Code)**, and **Gemini CLI**. Built as a **zero-dependency MCP Server + Agent Skill + CLI** that delegates directly to your existing local CLIs and keys with `$0` token markup and zero risk to your accounts.
 
 ![Multi Chat Demo](https://raw.githubusercontent.com/PrySky-Labs/ai-multi-chat/main/assets/multi-chat-core-demo.gif)
 
@@ -33,7 +33,7 @@ copilot plugin marketplace add PrySky-Labs/ai-multi-chat
 ```
 *(Then install `Multi Chat` via `/plugin install` inside `copilot`.)*
 
-### 4. Google Gemini CLI
+### 4. Google Gemini CLI, OpenCode CLI
 ```bash
 gemini extensions install https://github.com/PrySky-Labs/ai-multi-chat
 ```

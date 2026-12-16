@@ -2,6 +2,10 @@
 
 All notable changes to **Multi Chat** are documented in this file.
 
+## [1.1.19] - 2026-12-16
+### Added
+- **OpenCode CLI Guest Support:** Added local discovery (`~/.opencode/bin`, `~/.bun/bin`, `PATH`), non-interactive `OPENCODE_PERMISSION` Read/Write guardrails (zero TTY hangs), and JSONL streaming support for `opencode` across `multi_chat_list_agents`, `multi_chat_ask_agent`, `multi_chat_cross_review`, and `multi_chat_ask_parallel`.
+
 ## [1.1.12] - 2026-12-09
 ### Improved
 - **Expanded Setup Documentation & FAQ:** Added multi-agent workflow comparison tables, step-by-step troubleshooting answers, and direct links to the product walkthrough guide at `prysky.com/extensions/ai-multi-chat/`.
