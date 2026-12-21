@@ -6,7 +6,7 @@
 [![By PrySky Labs](https://img.shields.io/badge/By-PrySky_Labs-a78bfa?style=flat-square&labelColor=141926)](https://prysky.com)
 ![License MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square&labelColor=141926)
 
-Bring **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Google Gemini CLI, OpenCode CLI**, **Ollama**, and any OpenAI-compatible API key (**xAI Grok**, **OpenRouter**, **DeepSeek**, **Groq**) together inside **Google Antigravity 2.0**, **Claude Code**, **Cursor / Grok Build**, **VS Code (Copilot / Kiro for VS Code)**, and **Gemini CLI**. Built as a **zero-dependency MCP Server + Agent Skill + CLI** that delegates directly to your existing local CLIs and keys with `$0` token markup and zero risk to your accounts.
+Bring **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Google Gemini CLI**, **OpenCode CLI**, **DeepSeek Harness (DSH)**, **Ollama**, and any OpenAI-compatible API key (**xAI Grok**, **OpenRouter**, **DeepSeek**, **Groq**) together inside **Google Antigravity 2.0**, **Claude Code**, **Cursor / Grok Build**, **VS Code (Copilot / Kiro for VS Code)**, and **Gemini CLI**. Built as a **zero-dependency MCP Server + Skills over MCP (`io.modelcontextprotocol/skills`) + CLI** that delegates directly to your existing local CLIs and keys with `$0` token markup and zero risk to your accounts.
 
 ![Multi Chat Demo](https://raw.githubusercontent.com/PrySky-Labs/ai-multi-chat/main/assets/multi-chat-core-demo.gif)
 
@@ -91,7 +91,7 @@ node bin/multi-chat.js ask copilot "Suggest 3 edge-case tests for session expiry
 | Raw Per-Model API Scripts | Manual JSON scripting per provider | Pay-per-token API billing only (cannot reuse flat-rate `Claude` / `Codex` / `Copilot` CLI plans) | Manual `.env` secret management required | No unified MCP tool interface across editors |
 
 > **What It Does Not Do (By Design):**
-> - **Does not scrape browser cookies, private IDE databases, or OAuth tokens:** delegates strictly to standard installed CLIs (`claude`, `codex`, `copilot`, `gemini`), local `Ollama`, or API keys you explicitly provide.
+> - **Does not scrape browser cookies, private IDE databases, or OAuth tokens:** delegates strictly to standard installed CLIs (`claude`, `codex`, `copilot`, `gemini`, `opencode`, `dsh`), local `Ollama`, or API keys you explicitly provide.
 > - **Does not bundle or resell AI subscriptions:** uses your own plans and keys directly with zero middleman proxy and `$0` markup.
 > - **Read-only by default:** `multi_chat_cross_review` and `multi_chat_ask_parallel` always run in read-only mode, and unsafe bypass flags (`--yolo`, `bypassPermissions`, `--allow-all`) are hard-blocked in code.
 
@@ -103,7 +103,7 @@ node bin/multi-chat.js ask copilot "Suggest 3 edge-case tests for session expiry
 Install **Multi Chat** via `agy plugin install`, `/plugin install PrySky-Labs/ai-multi-chat`, or `mcp.json`, then ask your active agent to cross-review your plan or git diff with another model. It automatically calls `multi_chat_cross_review` in strict read-only mode and returns the rival model's findings directly into your current thread.
 
 ### Does Multi Chat charge token markups or risk AI account bans?
-No. **Multi Chat** runs 100% locally as a zero-dependency Node.js `stdio` MCP server and CLI wrapper that invokes your installed vendor CLIs (`claude`, `codex`, `copilot`, `gemini`) as standard child processes. No repository code is sent through third-party proxy servers, and no browser cookies or internal OAuth databases are ever accessed.
+No. **Multi Chat** runs 100% locally as a zero-dependency Node.js `stdio` MCP server (supporting `io.modelcontextprotocol/skills` in Claude Code `v2.1.353+`) and CLI wrapper that invokes your installed vendor CLIs (`claude`, `codex`, `copilot`, `gemini`, `opencode`, `dsh`) as standard child processes. No repository code is sent through third-party proxy servers, and no browser cookies or internal OAuth databases are ever accessed.
 
 ### Which local and custom API models can I connect alongside frontier CLIs?
 You can run offline local models at zero cost through `Ollama` (`http://127.0.0.1:11434`) and connect any OpenAI-compatible HTTPS endpoint—including `OpenRouter`, `DeepSeek`, `Groq`, `xAI Grok`, and `Mistral / Codestral`—using standard environment variables (`OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`, `XAI_API_KEY`).

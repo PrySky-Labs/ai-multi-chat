@@ -2,6 +2,11 @@
 
 All notable changes to **Multi Chat** are documented in this file.
 
+## [1.1.22] - 2026-12-20
+### Added
+- **DeepSeek Harness (`dsh`) CLI Guest Support:** Added local discovery (`~/.dsh/bin`, `$DSH_HOME/bin`, `PATH`, and Windows `dsh.cmd` direct Node script resolution) and headless non-interactive `stdin` streaming (`--profile headless` with ANSI stripping) across `multi_chat_list_agents`, `multi_chat_ask_agent`, `multi_chat_cross_review`, and `multi_chat_ask_parallel`.
+- **Skills over MCP (`io.modelcontextprotocol/skills`, SEP-2640):** Upgraded the zero-dependency `stdio` MCP server for **Claude Code v2.1.353+** and MCP `2026-07-28` clients with `skills/list`, `skills/get`, `resources/list`, `resources/templates/list`, and `resources/read` (`skill://multi-chat/SKILL.md` with SHA-256 resource digests and 100% backwards compatibility).
+
 ## [1.1.19] - 2026-12-16
 ### Added
 - **OpenCode CLI Guest Support:** Added local discovery (`~/.opencode/bin`, `~/.bun/bin`, `PATH`), non-interactive `OPENCODE_PERMISSION` Read/Write guardrails (zero TTY hangs), and JSONL streaming support for `opencode` across `multi_chat_list_agents`, `multi_chat_ask_agent`, `multi_chat_cross_review`, and `multi_chat_ask_parallel`.

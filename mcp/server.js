@@ -3,21 +3,78 @@
 /**
  * Zero-dependency MCP Server (`stdio`) for Multi Chat (PrySky Labs)
  *
- * Compatible with both newline-delimited JSON-RPC 2.0 (MCP 2024-11-05 / 2025-06-18 stdio spec)
- * and Content-Length framed JSON-RPC. Never writes non-JSON output to stdout.
+ * Compatible with both newline-delimited JSON-RPC 2.0 (MCP 2024-11-05 .. 2026-07-28 stdio spec)
+ * and Content-Length framed JSON-RPC. Exposes Skills over MCP (`io.modelcontextprotocol/skills`).
+ * Never writes non-JSON output to stdout.
  */
 
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
 const core = require('../lib/multi-chat-core');
 
 const SERVER_INFO = {
   name: 'ai-multi-chat',
-  version: '1.1.19'
+  version: '1.1.22'
 };
+
+const SKILL_URI = 'skill://multi-chat/SKILL.md';
+const SKILL_FILE_PATH = path.resolve(__dirname, '..', 'skills', 'multi-chat', 'SKILL.md');
+const SKILL_TTL_MS = 300000;
+const SKILL_CACHE_SCOPE = 'public';
+
+function parseSkillFrontmatter(rawText) {
+  let name = 'multi-chat';
+  let description = 'Bridge and orchestrate locally installed AI coding agents for read-only Cross-Review, second opinions, context handoffs, and parallel multi-agent comparisons.';
+  const match = String(rawText || '').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (match && match[1]) {
+    for (const rawLine of match[1].split(/\r?\n/)) {
+      const m = rawLine.match(/^([A-Za-z0-9_-]+)\s*:\s*(.+)$/);
+      if (!m) continue;
+      const key = m[1].trim();
+      const val = m[2].trim().replace(/^(['"])([\s\S]*)\1$/, '$2');
+      if (key === 'name' && val) name = val;
+      else if (key === 'description' && val) description = val;
+    }
+  }
+  return { name, description };
+}
+
+function loadMultiChatSkill() {
+  const buf = fs.readFileSync(SKILL_FILE_PATH);
+  const skillRawText = buf.toString('utf8');
+  const hex = crypto.createHash('sha256').update(buf).digest('hex');
+  const digest = `sha256:${hex}`;
+  const size = buf.byteLength;
+  const { name, description } = parseSkillFrontmatter(skillRawText);
+  const resources = [{ uri: SKILL_URI, digest, size }];
+  return {
+    uri: SKILL_URI,
+    name,
+    description,
+    skillRawText,
+    digest,
+    size,
+    listItem: {
+      uri: SKILL_URI,
+      frontmatter: { name, description },
+      resources
+    },
+    detailItem: {
+      uri: SKILL_URI,
+      frontmatter: { name, description },
+      text: skillRawText,
+      digest,
+      size,
+      resources
+    }
+  };
+}
 
 const TOOLS = [
   {
     name: 'multi_chat_list_agents',
-    description: 'Detect all local AI coding agents, host IDE environment (incl. Grok Build, Cursor, Antigravity, Kiro for VS Code), and endpoints available on this machine (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, OpenCode CLI, local Ollama, and custom xAI Grok/OpenRouter/DeepSeek/Groq API keys) with zero credential access.',
+    description: 'Detect all local AI coding agents, host IDE environment (incl. Grok Build, Cursor, Antigravity, Kiro for VS Code), and endpoints available on this machine (Claude Code, OpenAI Codex, GitHub Copilot CLI, Google Gemini CLI, OpenCode CLI, DeepSeek Harness (DSH), local Ollama, and custom xAI Grok/OpenRouter/DeepSeek/Groq API keys) with zero credential access.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -26,13 +83,13 @@ const TOOLS = [
   },
   {
     name: 'multi_chat_ask_agent',
-    description: 'Send a prompt (with optional shared room context summary) to a chosen rival AI agent (claude, codex, copilot, gemini, opencode, ollama, or custom) using the user\'s own installed CLI or API key.',
+    description: 'Send a prompt (with optional shared room context summary) to a chosen rival AI agent (claude, codex, copilot, gemini, opencode, dsh, ollama, or custom) using the user\'s own installed CLI or API key.',
     inputSchema: {
       type: 'object',
       properties: {
         agent: {
           type: 'string',
-          enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'ollama', 'custom'],
+          enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'dsh', 'ollama', 'custom'],
           description: 'Target guest agent ID.'
         },
         prompt: {
@@ -65,7 +122,7 @@ const TOOLS = [
       properties: {
         reviewer: {
           type: 'string',
-          enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'ollama', 'custom'],
+          enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'dsh', 'ollama', 'custom'],
           description: 'Rival AI agent to perform the read-only review.'
         },
         proposalOrDiff: {
@@ -95,7 +152,7 @@ const TOOLS = [
           type: 'array',
           items: {
             type: 'string',
-            enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'ollama', 'custom']
+            enum: ['claude', 'codex', 'copilot', 'gemini', 'opencode', 'dsh', 'ollama', 'custom']
           },
           minItems: 2,
           maxItems: 3,
@@ -210,14 +267,20 @@ async function handleRequest(msg) {
   try {
     if (method === 'initialize') {
       const clientProto = (params && params.protocolVersion) || '2024-11-05';
-      const supported = ['2025-06-18', '2025-03-26', '2024-11-05'];
+      const supported = ['2026-07-28', '2025-06-18', '2025-03-26', '2024-11-05'];
       const protocolVersion = supported.includes(clientProto) ? clientProto : '2024-11-05';
       sendJsonRpc({
         jsonrpc: '2.0',
         id,
         result: {
           protocolVersion,
-          capabilities: { tools: {} },
+          capabilities: {
+            tools: {},
+            resources: {},
+            extensions: {
+              'io.modelcontextprotocol/skills': { directoryRead: false }
+            }
+          },
           serverInfo: SERVER_INFO
         }
       });
@@ -231,6 +294,104 @@ async function handleRequest(msg) {
 
     if (method === 'tools/list') {
       sendJsonRpc({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
+      return;
+    }
+
+    if (method === 'skills/list') {
+      const skill = loadMultiChatSkill();
+      sendJsonRpc({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          resultType: 'complete',
+          skills: [skill.listItem],
+          ttlMs: SKILL_TTL_MS,
+          cacheScope: SKILL_CACHE_SCOPE
+        }
+      });
+      return;
+    }
+
+    if (method === 'skills/get') {
+      if (params && params.uri === SKILL_URI) {
+        const skill = loadMultiChatSkill();
+        sendJsonRpc({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            resultType: 'complete',
+            skill: skill.detailItem,
+            ttlMs: SKILL_TTL_MS,
+            cacheScope: SKILL_CACHE_SCOPE
+          }
+        });
+      } else {
+        sendJsonRpc({
+          jsonrpc: '2.0',
+          id,
+          error: { code: -32602, message: 'Unknown skill URI' }
+        });
+      }
+      return;
+    }
+
+    if (method === 'resources/list') {
+      const skill = loadMultiChatSkill();
+      sendJsonRpc({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          resources: [
+            {
+              uri: SKILL_URI,
+              name: skill.name,
+              description: skill.description,
+              mimeType: 'text/markdown',
+              size: skill.size
+            }
+          ]
+        }
+      });
+      return;
+    }
+
+    if (method === 'resources/templates/list') {
+      sendJsonRpc({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          resourceTemplates: []
+        }
+      });
+      return;
+    }
+
+    if (method === 'resources/read') {
+      if (params && params.uri === SKILL_URI) {
+        const skill = loadMultiChatSkill();
+        sendJsonRpc({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            resultType: 'complete',
+            contents: [
+              {
+                uri: SKILL_URI,
+                mimeType: 'text/markdown',
+                text: skill.skillRawText
+              }
+            ],
+            ttlMs: SKILL_TTL_MS,
+            cacheScope: SKILL_CACHE_SCOPE
+          }
+        });
+      } else {
+        sendJsonRpc({
+          jsonrpc: '2.0',
+          id,
+          error: { code: -32002, message: 'Resource not found' }
+        });
+      }
       return;
     }
 

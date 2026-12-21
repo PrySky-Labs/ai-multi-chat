@@ -1,6 +1,6 @@
 # Multi Chat (by PrySky Labs) — Agent Context & Guidelines
 
-This plugin connects locally installed AI coding agents (**Claude Code**, **OpenAI Codex**, **GitHub Copilot CLI**, **Google Gemini CLI**), local **Ollama**, and user-provided OpenAI-compatible API keys (**OpenRouter**, **DeepSeek**, **Groq**) for cross-model collaboration using the user's own plans with zero credential scraping.
+This plugin connects locally installed AI coding agents (**Claude Code**, **OpenAI Codex**, **GitHub Copilot CLI**, **Google Gemini CLI**, **OpenCode CLI**, **DeepSeek Harness (DSH)**), local **Ollama**, and user-provided OpenAI-compatible API keys (**OpenRouter**, **DeepSeek**, **Groq**) for cross-model collaboration using the user's own plans with zero credential scraping.
 
 ## Available MCP Tools
 - `multi_chat_list_agents`: Detect which local AI CLIs, Ollama models, and API keys are ready on this machine.

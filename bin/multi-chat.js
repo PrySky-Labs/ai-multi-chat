@@ -35,5 +35,5 @@ if (cmd === 'mcp') {
     process.exit(1);
   });
 } else {
-  console.log('Usage:\n  multi-chat agents\n  multi-chat ask <claude|codex|copilot|gemini|ollama|custom> "<prompt>"\n  multi-chat review <reviewer> "<plan or diff>"\n  multi-chat mcp');
+  console.log('Usage:\n  multi-chat agents\n  multi-chat ask <claude|codex|copilot|gemini|opencode|dsh|ollama|custom> "<prompt>"\n  multi-chat review <reviewer> "<plan or diff>"\n  multi-chat mcp');
 }
