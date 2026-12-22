@@ -2,6 +2,10 @@
 
 All notable changes to **Multi Chat** are documented in this file.
 
+## [1.1.23] - 2026-12-22
+### Added
+- **Claude Sonnet 5.6 & Opus 5.6 Support (`CLAUDE_MODELS` & `ANTHROPIC_API_KEY`):** Added `CLAUDE_MODELS` (`claude-sonnet-5-6`, `claude-opus-5-6`, `claude-haiku-4-5`), automatic `ANTHROPIC_API_KEY` endpoint pickup (`https://api.anthropic.com/v1/chat/completions`, default `claude-sonnet-5-6`) for `custom` API guests, and strict regex-validated `--model` flag forwarding for `claude` CLI invocations.
+
 ## [1.1.22] - 2026-12-20
 ### Added
 - **DeepSeek Harness (`dsh`) CLI Guest Support:** Added local discovery (`~/.dsh/bin`, `$DSH_HOME/bin`, `PATH`, and Windows `dsh.cmd` direct Node script resolution) and headless non-interactive `stdin` streaming (`--profile headless` with ANSI stripping) across `multi_chat_list_agents`, `multi_chat_ask_agent`, `multi_chat_cross_review`, and `multi_chat_ask_parallel`.
